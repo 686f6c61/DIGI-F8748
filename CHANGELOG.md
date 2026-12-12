@@ -2,6 +2,30 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## v0.0.5 — 2026-12-13
+
+### Añadido
+- `probe`: sondeo del canal de fábrica paso a paso. Muestra el tamaño, el hex
+  y el texto descifrado de la respuesta real del router en cada petición
+  (`SendSq`, `RequestFactoryMode`, `CheckLoginAuth`, variantes de
+  `FactoryMode`) para distinguir "handler desactivado" de "rechazo en claro"
+  sin adivinar. Probado en un F8748 con **V3.0.10P2N9**, donde
+  `RequestFactoryMode.gch` y todo `FactoryMode` cierran la conexión sin
+  respuesta (curl 52) y `CheckLoginAuth` devuelve en claro
+  `Your Auth is wrong, access is denied.` aun con la contraseña correcta.
+- `wifi`: lista las redes WiFi (AP1-AP8) con estado, seguridad y SSID usando
+  la cuenta `user`. Funciona en firmware P2N9, donde el canal de fábrica está
+  cerrado: la cuenta `user` sí tiene permiso sobre la configuración WLAN
+  (el router solo la autoriza después de pedir el `menuView` de la página).
+- `devices`: lista los dispositivos conectados por WLAN y por cable (nombre,
+  IP y MAC) con la cuenta `user`.
+
+### Cambiado
+- `wf_login` ya no descarta la respuesta del router: si contesta algo (p. ej.
+  el rechazo en claro), se muestra.
+- El error de `FactoryMode` indica el tamaño de la respuesta y el código de
+  salida de curl en vez de culpar siempre a la prueba de MACs.
+
 ## v0.0.4 — 2026-09-30
 
 ### Corregido
